@@ -5,20 +5,20 @@
 class Forge < Formula
   desc "Developer tooling CLI (frg) and MCP server for the Ferrosa suite"
   homepage "https://github.com/ferrosadb/forge"
-  version "2026.12.12.0835"
+  version "0.21.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/ferrosadb/forge/releases/download/v2026.12.12.0835/frg-macos-aarch64.tar.gz"
-      sha256 "c4d39403a2e5ec3205bd51a49aff6289024173979455dfce92a99e800a1b32b4"
+      url "https://github.com/ferrosadb/forge/releases/download/v0.21.0/frg-macos-aarch64.tar.gz"
+      sha256 "84b56ca910339233fb50db0a40a17aac58bd14c385f75bde6e21f56b713e0124"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/ferrosadb/forge/releases/download/v2026.12.12.0835/frg-linux-x86_64.tar.gz"
-      sha256 "cc7eb11de0162e25e8cc7b443df501c4833d0b7fd0ade1f2901400b62dbc122a"
+      url "https://github.com/ferrosadb/forge/releases/download/v0.21.0/frg-linux-x86_64.tar.gz"
+      sha256 "c35982768fddbf1f5eb6813ab60a4d95b1c2d16697b05c1bc5bb9f02eb5c61bb"
     end
   end
 
