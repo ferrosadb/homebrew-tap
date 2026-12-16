@@ -9,19 +9,19 @@ class FerrosaMemory < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/ferrosadb/ferrosa-memory/releases/download/v0.29.2/ferrosa-memory-v0.29.2-aarch64-apple-darwin.tar.gz"
-      sha256 "4ba4f3db7b2339315c185a67d23fef13935aab344ea131e79a93830e3d724095"
+      url "https://github.com/ferrosadb/ferrosa-memory/releases/download/v0.59.2/ferrosa-memory-v0.59.2-aarch64-apple-darwin.tar.gz"
+      sha256 "8190d026a18e07ff74a082d926cb81f7ba6267ab394827b12ebc885bcb14b7d8"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/ferrosadb/ferrosa-memory/releases/download/v0.29.2/ferrosa-memory-v0.29.2-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "6e341d43afefd5795a681d9bd82e63215996799180aeb9fbbb65443652994f47"
+      url "https://github.com/ferrosadb/ferrosa-memory/releases/download/v0.59.2/ferrosa-memory-v0.59.2-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "cad2565538e3681094b7f7a9d365655192eaa99092987dfaaa6fecc6d92ec621"
     end
     on_intel do
-      url "https://github.com/ferrosadb/ferrosa-memory/releases/download/v0.29.2/ferrosa-memory-v0.29.2-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "b8d2785c5b555dafeb953622aea7940e884d2cc138af28034ff66a33d0f709aa"
+      url "https://github.com/ferrosadb/ferrosa-memory/releases/download/v0.59.2/ferrosa-memory-v0.59.2-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "b5a3113fcf8880255f6ceb1b47581dfd9ae2e0965aabaca2785d9867ae349836"
     end
   end
 
