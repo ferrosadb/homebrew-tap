@@ -9,19 +9,19 @@ class Ferrosa < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/ferrosadb/ferrosa/releases/download/v0.40.7/ferrosa-v0.40.7-aarch64-apple-darwin.tar.gz"
-      sha256 "caba44855ac47488588446c1b313e5651660c2c9816217f90932e6feab941dac"
+      url "https://github.com/ferrosadb/ferrosa/releases/download/v0.41.10/ferrosa-v0.41.10-aarch64-apple-darwin.tar.gz"
+      sha256 "e3708901851c0fdefea8830a066a715436e5500f4548ddfcfd28dbcc54e8e195"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/ferrosadb/ferrosa/releases/download/v0.40.7/ferrosa-v0.40.7-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "352796af740503dfb754b5b72f316a3f72553374ac0344243a817bf105da7ed8"
+      url "https://github.com/ferrosadb/ferrosa/releases/download/v0.41.10/ferrosa-v0.41.10-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "a744409f25496134e1ddcc538a45b22379b93bdc202bd1fa0591a2109d76d1b3"
     end
     on_intel do
-      url "https://github.com/ferrosadb/ferrosa/releases/download/v0.40.7/ferrosa-v0.40.7-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "82b11a820d015a71b3e1c934fbdd4ed890220f94e943e7bb1c8fd6347e7cf226"
+      url "https://github.com/ferrosadb/ferrosa/releases/download/v0.41.10/ferrosa-v0.41.10-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "ecb0e00e9c0148159d4189a254360b479cd20346cb4d3083d6412e9d5693152d"
     end
   end
 
