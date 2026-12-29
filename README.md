@@ -121,6 +121,9 @@ You should see the installed version:
 frg 0.22.0-nightly
 ```
 
+The version can end in `-nightly`. It is still the release that the project marks as
+the latest.
+
 The [Forge README](https://github.com/ferrosadb/forge#readme) shows what to do
 with it.
 
@@ -135,7 +138,7 @@ brew upgrade ferrosadb/tap/ferrosa ferrosadb/tap/ferrosa-memory ferrosadb/tap/fo
 A running program keeps its old version until you restart it. For the database,
 press Ctrl+C in the second terminal and run the command there again.
 
-Homebrew installs the latest stable releases.
+Homebrew installs the release that each project marks as its latest.
 
 ## Uninstall
 
