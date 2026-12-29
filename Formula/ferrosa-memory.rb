@@ -26,16 +26,14 @@ class FerrosaMemory < Formula
   end
 
   def install
-    bin.install "ferrosa-memory-mcp"
-    # Native setup CLI (`ferrosa-memory`) — ships in releases after v0.16.x.
-    bin.install "ferrosa-memory" if File.exist?("ferrosa-memory")
-    (etc/"ferrosa").install "config/ferrosa-memory.example.toml" if File.exist?("config/ferrosa-memory.example.toml")
+    bin.install "bin/ferrosa-memory-mcp", "bin/fmem"
+    (etc/"ferrosa").install "examples/ferrosa-memory.example.toml"
   end
 
   def caveats
     <<~EOS
-      ferrosa-memory-mcp installed. It connects to a running Ferrosa instance
-      at localhost:9042 — install Ferrosa first:
+      ferrosa-memory-mcp and fmem installed. They connect to a running Ferrosa
+      instance at localhost:9042 — install Ferrosa first:
         brew install ferrosadb/tap/ferrosa
 
       Register with Claude Code by adding to your MCP config:
@@ -51,9 +49,7 @@ class FerrosaMemory < Formula
   end
 
   test do
-    # ferrosa-memory-mcp is a stdio MCP server with no --version flag; just
-    # assert it landed. The native setup CLI has a clean --help when present.
-    assert_predicate bin/"ferrosa-memory-mcp", :executable?
-    assert_match "setup", shell_output("#{bin}/ferrosa-memory --help 2>&1") if (bin/"ferrosa-memory").exist?
+    assert_match version.to_s, shell_output("#{bin}/ferrosa-memory-mcp --version")
+    assert_match version.to_s, shell_output("#{bin}/fmem --version")
   end
 end
