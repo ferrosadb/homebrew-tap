@@ -1,0 +1,56 @@
+name: README
+
+# Installs the formulae of this checkout with the commands of README.md, on
+# macOS. The weekly run notices when a new release breaks them.
+on:
+  pull_request:
+  schedule:
+    - cron: "40 6 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: readme-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  readme:
+    name: Run the README (macOS)
+    # GitHub's pool, deliberately: a pull request can come from a fork.
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Check the documentation checker
+        run: python3 scripts/docs/test_doc_blocks.py
+      - name: Check that the checker is the shared one, unchanged
+        working-directory: scripts/docs
+        run: shasum -a 256 --check --strict doc_blocks.sha256
+      - name: Check that every block is run and nothing is typed by hand
+        run: python3 scripts/docs/doc_blocks.py check docs/readme --readme README.md
+      - name: Use the formulae of this checkout
+        run: |
+          brew tap ferrosadb/tap "$GITHUB_WORKSPACE"
+          brew trust ferrosadb/tap
+      - name: Check the formulae
+        run: |
+          brew style Formula/*.rb
+          brew audit --tap ferrosadb/tap
+      - name: Run the README as a reader does
+        run: |
+          echo "PATH=$PATH" > "$RUNNER_TEMP/prelude"
+          python3 scripts/docs/doc_blocks.py run docs/readme --readme README.md \
+            --platform macos --job readme --real-home --prelude "$RUNNER_TEMP/prelude"
+        # The README ends with uninstalling, so the next step installs again.
+      - name: Run the tests of the formulae
+        run: |
+          brew tap ferrosadb/tap "$GITHUB_WORKSPACE"
+          brew trust ferrosadb/tap
+          brew install ferrosadb/tap/ferrosa ferrosadb/tap/ferrosa-memory ferrosadb/tap/forge
+          brew test ferrosadb/tap/ferrosa ferrosadb/tap/ferrosa-memory ferrosadb/tap/forge
