@@ -118,11 +118,8 @@ You should see the installed version:
 
 <!-- output: readme#forge.txt -->
 ```text
-frg 0.22.0-nightly
+frg 0.22.0
 ```
-
-The version can end in `-nightly`. It is still the release that the project marks as
-the latest.
 
 The [Forge README](https://github.com/ferrosadb/forge#readme) shows what to do
 with it.
