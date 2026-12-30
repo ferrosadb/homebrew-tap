@@ -35,7 +35,10 @@ jobs:
       - name: Check that every block is run and nothing is typed by hand
         run: python3 scripts/docs/doc_blocks.py check docs/readme --readme README.md
       - name: Use the formulae of this checkout
+        # A pull request is checked out without a branch. `brew update`, which the
+        # README runs, fetches `main` from the place the tap was cloned from.
         run: |
+          git switch --force-create main
           brew tap ferrosadb/tap "$GITHUB_WORKSPACE"
           brew trust ferrosadb/tap
       - name: Check the formulae
