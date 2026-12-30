@@ -5,8 +5,8 @@
 class FerrosaMemory < Formula
   desc "Memory/knowledge-graph MCP server backed by Ferrosa"
   homepage "https://www.ferrosa.ai"
-  url "https://github.com/ferrosadb/ferrosa-memory/releases/download/v0.59.2/ferrosa-memory-v0.59.2-aarch64-apple-darwin.tar.gz"
-  sha256 "8190d026a18e07ff74a082d926cb81f7ba6267ab394827b12ebc885bcb14b7d8"
+  url "https://github.com/ferrosadb/ferrosa-memory/releases/download/v0.60.0/ferrosa-memory-v0.60.0-aarch64-apple-darwin.tar.gz"
+  sha256 "f217b7ede06750e7c15954ceda2fd16429f63daee60e94cc26d462797e808cf7"
   license "Apache-2.0"
 
   on_macos do
@@ -15,12 +15,12 @@ class FerrosaMemory < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/ferrosadb/ferrosa-memory/releases/download/v0.59.2/ferrosa-memory-v0.59.2-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "cad2565538e3681094b7f7a9d365655192eaa99092987dfaaa6fecc6d92ec621"
+      url "https://github.com/ferrosadb/ferrosa-memory/releases/download/v0.60.0/ferrosa-memory-v0.60.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "2312020a25ff22a088c94aee03d71d90104f0cd7aca608979e7d4c6e5e574d78"
     end
     on_intel do
-      url "https://github.com/ferrosadb/ferrosa-memory/releases/download/v0.59.2/ferrosa-memory-v0.59.2-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "b5a3113fcf8880255f6ceb1b47581dfd9ae2e0965aabaca2785d9867ae349836"
+      url "https://github.com/ferrosadb/ferrosa-memory/releases/download/v0.60.0/ferrosa-memory-v0.60.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "41e29e11c4980a25f95ef39f531c3045570f13680061e92fa4dbd389a629f0ee"
     end
   end
 
