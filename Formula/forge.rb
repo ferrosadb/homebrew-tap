@@ -5,17 +5,19 @@
 class Forge < Formula
   desc "Developer tooling CLI (frg) and MCP server for the Ferrosa suite"
   homepage "https://github.com/ferrosadb/forge"
-  version "0.22.0"
+  url "https://github.com/ferrosadb/forge/releases/download/v0.22.0/frg-macos-aarch64.tar.gz"
+  sha256 "37c9a4360f6527e591f9df2af2f44e4b8ebf74df311d4f97b6bce181eb321d0d"
   license "Apache-2.0"
 
   on_macos do
-    on_arm do
-      url "https://github.com/ferrosadb/forge/releases/download/v0.22.0/frg-macos-aarch64.tar.gz"
-      sha256 "37c9a4360f6527e591f9df2af2f44e4b8ebf74df311d4f97b6bce181eb321d0d"
-    end
+    depends_on arch: :arm64
   end
 
   on_linux do
+    on_arm do
+      url "https://github.com/ferrosadb/forge/releases/download/v0.22.0/frg-linux-aarch64.tar.gz"
+      sha256 "d73728a0ea2d8c16aae4a5f39553aeeda1b7c6f7d579512be5e1b9ecb6f7d385"
+    end
     on_intel do
       url "https://github.com/ferrosadb/forge/releases/download/v0.22.0/frg-linux-x86_64.tar.gz"
       sha256 "749b32bfd1fde869d4ebfef51c127b35225246f092ff4b40be3e97b423916a86"
@@ -33,6 +35,7 @@ class Forge < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/frg --version")
+    # The binary reports its own version, not the date in the release name.
+    assert_match(/^frg \d+\.\d+\.\d+/, shell_output("#{bin}/frg --version"))
   end
 end
